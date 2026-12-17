@@ -67,6 +67,16 @@ differs slightly between them (+6.7 vs +7.8 points). This is Monte Carlo noise, 
 bug.
 
 
+![Winner's curse in LLM prompt selection](winners_curse.png)
+
+Left: a bigger validation set means a smaller gap. The gap is the winner's validation score minus its test score, in accuracy points. With 25 validation questions it is about 9.7 points; with 400 it is about 2.5. A small validation set is noisy, so luck decides the winner more often.
+
+Middle: trying more prompts means a bigger gap (the curse). With 1 prompt there is nothing to choose from, so the gap is about zero. With 100 prompts it is about 7.8 points, because the more candidates compete, the more likely one gets lucky on the validation questions. The x-axis is logarithmic.
+
+Right: the winner looks better than it is. Over 300 random splits, the blue bars show the winner's accuracy on validation (spread widely, mostly 75% to 85%). The orange bars show the same winner on the test questions (tight, around 72%). The two should match if validation were a reliable guide, but the blue bars sit well to the right of the orange ones.
+
+In one sentence: the prompt that wins on a small validation set is mostly the lucky one, so its validation score should not be trusted as a forecast of how it will perform on new questions.
+
 LLM experiment: open `winners_curse_LLM.ipynb` in Google Colab, choose a T4 GPU
 (Runtime > Change runtime type), and run the cells in order. Run the smoke test
 (`main(smoke=True)`) first, then the real run. Progress is cached in
